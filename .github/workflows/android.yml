@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.daemon=false -Xmx2g"
     steps:
       - uses: actions/checkout@v4
 
@@ -17,7 +19,6 @@ jobs:
           for z in *.zip; do
             unzip -o "$z" -d .
           done
-          ls -la
 
       - name: Find Android project root
         id: project
@@ -34,10 +35,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Build debug APK
         working-directory: ${{ steps.project.outputs.dir }}
